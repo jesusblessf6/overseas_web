@@ -1,0 +1,68 @@
+数据架构与爬虫方案 (Data & Crawler Spec)
+
+一、 数据结构定义（Provider Schema）
+
+每条厂商记录包含以下字段：
+
+{
+  "id": "google-gemini",                    // 唯一标识，slug格式
+  "name": "Google Gemini",                  // 厂商名称
+  "logo": "/logos/google-gemini.svg",       // Logo路径
+  "website": "https://ai.google.dev/",      // 官网链接
+  "affiliate_url": null,                    // 预留Affiliate链接
+  "tags": {
+    "capabilities": ["text", "code", "image", "audio"],
+    "risk_level": "zero_risk",              // zero_risk | low_risk | caution
+    "requirements": ["email_only"],          // no_cc | email_only | github_auth | edu_email | credit_card
+    "quota_cycle": "monthly_reset"           // one_time | monthly_reset | time_limited
+  },
+  "free_quota": {
+    "description": "Free tier: 15 RPM, 1M TPD, 1500 RPD",
+    "credits": null,                         // 如有美元额度则填数字，否则null
+    "tokens_per_month": 1000000,             // 月免费Token数（如适用）
+    "rate_limits": "15 RPM / 1500 RPD",      // 速率限制
+    "models": ["gemini-2.0-flash", "gemini-2.0-flash-lite"]
+  },
+  "steps": [                                 // 注册步骤
+    "Visit ai.google.dev",
+    "Sign in with Google account",
+    "Create API key in Google AI Studio",
+    "Start calling the API"
+  ],
+  "risk_note": null,                         // 风险提示（仅caution/low_risk时填写）
+  "last_verified": "2026-05-14",
+  "status": "active",                        // active | expired | needs_review
+  "created_at": "2026-05-14",
+  "updated_at": "2026-05-14"
+}
+
+二、 爬虫策略
+
+1. 数据源优先级（按可靠性排序）
+   Tier 1（官方信源，最高优先级）：
+   - 厂商官网 Pricing 页面
+   - 厂商 API Documentation
+   - 厂商官方博客公告
+
+   Tier 2（社区信源，需交叉验证）：
+   - Reddit: r/OpenAI, r/LocalLLaMA, r/MachineLearning
+   - Hacker News（搜索 "free tier", "free API", "free credits"）
+   - X/Twitter 上厂商官方账号的公告
+
+   Tier 3（聚合信源，需二次确认）：
+   - 竞品导航站（如 there's a free tier directory 等）
+   - 开发者论坛与博客
+
+2. 爬取频率
+   - Tier 1：每周1次全量扫描
+   - Tier 2：每日增量扫描关键词
+   - Tier 3：每月1次全量扫描
+
+3. 爬虫输出 → 审核流程
+   爬虫发现 → 生成待审核记录（status: needs_review）→ 人工后台审核 → 确认后上架（status: active）
+   已上架条目 → 定期复核爬虫验证 → 信息变更则更新 + 重置 last_verified / 失效则标记 expired
+
+4. 技术实现（Phase 1 简化版）
+   - 早期不部署常驻爬虫服务，用 cron job + Python 脚本定时跑
+   - 输出为 JSON 文件，diff 后人工审核
+   - 审核界面暂用简单的本地脚本或直接在 JSON 文件中操作

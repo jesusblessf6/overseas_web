@@ -1,0 +1,59 @@
+海外建站全景指南 (v1.0)
+
+一、 启动前需要了解的核心信息
+
+1. 定位与选品 (Niche)
+- 目标受众是谁？解决什么痛点？（例如：工具类、内容资讯、利基市场博客、电商独立站）
+- 目标市场是哪？（北美、欧洲、东南亚等，直接决定语言、服务器节点和支付方式）
+
+2. 合规与法律要求
+- 隐私政策：如果针对欧洲用户，必须符合 GDPR（Cookie弹窗等）；加州用户需符合 CCPA。
+- 支付合规：了解不同国家对数字货币、特定商品售卖的限制。
+
+3. 流量生态差异
+- 搜索引擎：核心是 Google SEO，而非百度。需要了解 Google Search Console 规则。
+- 社交引流：主要依赖 Reddit, Twitter (X), Pinterest, TikTok, Facebook。
+
+二、 具体搭建流程
+
+1. 基础设施准备
+- 域名注册：推荐 Namecheap 或 Cloudflare。避免使用国内注册商，无需备案。
+- 服务器/主机：
+  - 纯内容站：推荐 SiteGround, Hostinger 或基于 Cloudflare Pages/Vercel 部署静态站。
+  - 独立站/应用：DigitalOcean, Vultr, AWS, 或 Linode。服务器节点选择靠近目标用户的地区（如洛杉矶、法兰克福）。
+
+2. 选择建站方案
+- 内容/博客站：WordPress 是绝对主流（搭配 Elementor 或 GeneratePress 主题）。
+- 电子商务：Shopify（SaaS，最省心）或 WooCommerce（基于 WordPress）。
+- 工具/SaaS站：React/Next.js + Vercel/Netlify 部署，后端可选 Supabase 或 Firebase。
+
+3. 接入海外支付 (收款渠道)
+- 实体/主流数字产品：PayPal (门槛低) + Stripe (信用卡收款，目前需要香港/美国公司主体，或通过派安盈申请)。
+- 虚拟商品/SaaS：Lemon Squeezy 或 Paddle (作为 Merchant of Record，代扣各地税务，非常适合独立开发者)。
+
+4. 基础运营与分析
+- 部署 Google Analytics 4 和 Google Search Console。
+- 配置英文网站地图 (Sitemap.xml)。
+
+三、 主流盈利模式
+
+1. 广告变现 (Display Ads)
+- 流量较小时：Google AdSense。
+- 流量大且多为欧美流量时：申请 Mediavine 或 Raptive (RPM 收益极高，通常要求每月 5万 独立访客以上)。
+
+2. 联盟营销 (Affiliate Marketing)
+- 推荐别人的产品赚取佣金。
+- 平台：Amazon Associates (亚马逊联盟), ClickBank, ShareASale, CJ Affiliate。
+- 做法：写深度评测文章（Review），在文中插入带自己专属参数的购买链接。
+
+3. 独立电商 / Dropshipping (一件代发)
+- 通过 Shopify 建站，速卖通 (AliExpress) 找货源，通过 Facebook/TikTok 投放广告赚差价。
+
+4. 软件服务 / 订阅制 (SaaS)
+- 提供工具解决特定问题（如图片处理、AI写作辅助），按月/年收取订阅费。
+
+5. 售卖数字产品 (Digital Products)
+- 电子书、模板（Notion模板、代码模板）、在线课程。无需物流，边际成本趋近于零。
+
+下一步建议：
+决定你的核心方向（是做内容博客赚广告费、卖利基产品、还是做个AI工具站？），然后我们可以针对具体的方向细化执行方案。

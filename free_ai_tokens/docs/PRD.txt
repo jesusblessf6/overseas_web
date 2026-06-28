@@ -1,0 +1,48 @@
+产品需求说明书 (PRD)
+项目名称：FleeceAI
+Slogan：Fleece the AI era. (薅AI时代的羊毛)
+定位：AI时代的免费额度信息聚合站，为全球开发者和AI爱好者提供各大模型厂商的免费API额度、试用Token和优惠政策信息。
+
+一、 目标用户
+1. 独立开发者、学生和研究人员。
+2. 需要测试多个大模型但预算有限的初创团队。
+3. 寻找低成本AI服务的自动化工具玩家。
+
+二、 核心功能需求 (MVP / Phase 1)
+
+1. 厂商信息卡片列表（首页）
+- 厂商名称 + Logo。
+- 模型种类标签（LLM, Code, Image, Audio, Embedding 等）。
+- 免费额度摘要（如：$5 free credits / 1M tokens/month）。
+- 风险等级标签：
+  * ZERO RISK — 无需绑卡，注册即用。
+  * LOW RISK — 需绑卡但不会自动扣费，可随时取消。
+  * CAUTION — 绑卡后可能自动转付费，需手动取消。
+- 最后验证日期（Last verified: YYYY-MM-DD）。
+
+2. 标签与筛选系统
+- 按模型能力：Text, Code, Image, Audio, Embedding, Video。
+- 按风险等级：Zero Risk, Low Risk, Caution。
+- 按门槛：No CC Required, Email Only, GitHub Auth, Education Email。
+- 按周期：One-time, Monthly Reset, Time-limited Trial。
+
+3. 详情页
+- 领取链接（预留 UTM / Affiliate 参数位）。
+- 注册步骤简述（Step-by-step）。
+- 免费额度的精确说明（Token 数、模型列表、速率限制）。
+- 风险提示（如有绑卡需求，标注扣费触发条件）。
+
+4. 数据维护机制（后台）
+- 定期爬虫自动发现新的免费额度信息（来源：厂商官网、API文档、博客公告、Reddit/HN 讨论等）。
+- 爬取结果进入审核队列，人工确认后上架。
+- 已上架条目定期复核，过期或变更的标注失效并归档。
+
+三、 扩展功能 (Phase 2)
+1. 社区提交入口：允许用户提交新的免费线索，进入审核队列。
+2. 失效投票：用户可投票标记某个活动已结束，达到阈值后自动进入复核。
+3. 邮件订阅：每周推送最新发现的免费AI资源（Newsletter）。
+
+四、 商业化设计 (后续考虑)
+1. 厂商推广返利（Affiliate Links）。
+2. 页面广告（Google AdSense）。
+3. 增值服务（需注意合规）。

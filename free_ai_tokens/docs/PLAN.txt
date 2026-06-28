@@ -1,0 +1,30 @@
+开发规划与技术路线图 (Roadmap)
+
+一、 技术栈选择 (偏向SEO与轻量化)
+- 前端框架：Astro 或 Next.js (推荐Astro，对内容型静态站点SEO极佳，加载极快)。
+- 样式：Tailwind CSS (快速构建极简UI)。
+- 数据层：早期直接使用本地 JSON/Markdown 文件管理数据，无需部署数据库，降低维护成本。后续可迁移至 Supabase 或 Notion API 作为轻量级 CMS。
+- 托管与部署：Vercel 或 Cloudflare Pages (免费且在全球都有良好的CDN加速)。
+
+二、 开发阶段划分
+Phase 1：基础设施搭建与MVP (预计1-2天)
+- 初始化前端工程 (Astro/Next.js)。
+- 设计基础UI布局：Header、主列表卡片、Footer。
+- 建立 JSON 数据结构定义（包含 Provider, Free Quota, Requirements 等字段）。
+- 完成列表展示与基础静态路由。
+
+Phase 2：数据填充与SEO优化 (预计1-2天)
+- 人工收集市面上主流的 15-20 家提供免费额度的 AI 厂商数据（如 Google Gemini, Groq, DeepSeek, 月之暗面, GitHub Models 等）。
+- 编写注册教程 markdown。
+- 配置国际化支持 (i18n)，考虑到是海外站建站，默认英语 (en)，可附带中文 (zh) 切换。
+- 配置 Sitemap, robots.txt, 以及页面 Meta 标签优化 SEO。
+
+Phase 3：上线与流量验证
+- 部署至 Vercel/Cloudflare Pages。
+- 绑定独立域名。
+- 在 Reddit (r/OpenAI, r/LocalLLaMA 等), Twitter, Hacker News, 掘金等渠道分发预热。
+
+Phase 4：迭代增强
+- 引入搜索与分类筛选功能。
+- 接入 Google Analytics 或 Umami 统计流量。
+- 增加 Newsletter 订阅组件 (可使用 Substack 或 Mailchimp 免费版)。

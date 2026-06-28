@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Claude 本地设置（机器相关，不入库）
+.claude/settings.local.json
+
+# radar 运行产物（每次跑生成，不入库）
+radar/out/
+radar/seen.json
